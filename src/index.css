@@ -820,6 +820,8 @@ html[dir="rtl"] .bi-title { align-items: stretch; }
 }
 
 /* ---------- PRODUCTS ---------- */
+/* Compact horizontal cards: icon at the inline start, the Arabic and English
+   lines beside it, an arrow at the inline end. */
 .products {
   background: var(--bg);
   padding-block: clamp(70px, 11vh, 140px);
@@ -833,11 +835,14 @@ html[dir="rtl"] .bi-title { align-items: stretch; }
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(20px, 3vw, 32px);
+  gap: 14px;
 }
 
 @media (min-width: 780px) {
-  .p-grid { grid-template-columns: 1fr 1fr; }
+  .p-grid {
+    grid-template-columns: repeat(2, minmax(0, 440px));
+    gap: 20px;
+  }
 }
 
 .p-grid > li { display: flex; }
@@ -846,28 +851,27 @@ html[dir="rtl"] .bi-title { align-items: stretch; }
   position: relative;
   flex: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 14px;
-  padding: clamp(28px, 3.4vw, 46px) clamp(22px, 3vw, 40px);
+  gap: 16px;
+  padding: 16px;
+  padding-inline-end: 14px;
   background: var(--white);
   border: 1px solid rgba(83, 93, 63, .16);
   border-radius: var(--r);
   color: var(--ink);
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 
 a.p-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
   border-color: rgba(147, 100, 57, .35);
 }
 
 a.p-card:active {
-  transform: translateY(-2px) scale(.985);
-  box-shadow: var(--shadow-sm);
+  transform: translateY(0) scale(.985);
+  box-shadow: none;
   transition-duration: .15s;
 }
 
@@ -878,39 +882,47 @@ a.p-card:focus-visible {
 }
 
 .p-icon {
-  width: clamp(88px, 9vw, 104px);
-  height: auto;
-  aspect-ratio: 1 / 1;
+  flex: none;
+  width: 64px;
+  height: 64px;
   border-radius: 22.5%;
-  box-shadow: 0 10px 24px -14px rgba(7, 7, 7, .45), 0 0 0 1px rgba(7, 7, 7, .06);
-  margin-block-end: 6px;
+  box-shadow: 0 6px 16px -10px rgba(7, 7, 7, .45), 0 0 0 1px rgba(7, 7, 7, .06);
 }
 
-.p-text { width: 100%; text-align: center; }
+.p-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* both language lines align to the page's reading side */
+html[dir="ltr"] .p-text { text-align: left; }
+html[dir="rtl"] .p-text { text-align: right; }
 
 .p-name { margin: 0; color: var(--ink); }
-.p-name.ar-disp { font-size: clamp(30px, 3.2vw, 38px); line-height: 1.25; }
-.p-name.en-disp { font-size: clamp(21px, 2.2vw, 26px); line-height: 1.2; letter-spacing: -.01em; }
+.p-name.ar-disp { font-size: 22px; line-height: 1.2; }
+.p-name.en-disp { font-size: 16px; line-height: 1.25; }
 
 .p-desc {
-  margin: 4px 0 0;
+  margin: 0;
   color: var(--ink-soft);
-  font-size: clamp(15px, 1.1vw, 17px);
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.45;
 }
 
-.p-text[lang="en"] {
-  padding-block-start: 12px;
-  border-block-start: 1px solid rgba(83, 93, 63, .16);
-  max-width: 32ch;
+.p-text[lang="en"] .p-desc { font-size: 13px; }
+
+.p-text + .p-text {
+  padding-block-start: 6px;
+  border-block-start: 1px solid rgba(83, 93, 63, .14);
 }
 
 .p-go {
-  position: absolute;
-  inset-block-start: 18px;
-  inset-inline-end: 18px;
-  width: 34px;
-  height: 34px;
+  flex: none;
+  width: 30px;
+  height: 30px;
   display: grid;
   place-items: center;
   border-radius: 999px;
@@ -919,23 +931,24 @@ a.p-card:focus-visible {
   transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
 }
 
-.p-go svg { width: 16px; height: 16px; }
+.p-go svg { width: 14px; height: 14px; }
 
 html[dir="rtl"] .p-go svg { transform: scaleX(-1); }
 
 a.p-card:hover .p-go {
   background: var(--olive-d);
   color: var(--cream);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .p-soon {
-  font-size: 13px;
+  flex: none;
+  font-size: 12px;
   font-weight: 700;
   color: var(--olive);
   background: rgba(164, 172, 134, .22);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 3px 10px;
 }
 
 /* ---------- COMPANY INFORMATION ---------- */

@@ -28,19 +28,21 @@ function CardBody({ p }) {
         className="p-icon"
         src={`/products/${p.key}-256.png`}
         srcSet={`/products/${p.key}-256.png 1x, /products/${p.key}-512.png 2x`}
-        width="104"
-        height="104"
+        width="64"
+        height="64"
         alt={p.alt}
         loading="lazy"
         decoding="async"
       />
-      <div className="p-text" lang="ar" dir="rtl">
-        <h3 className="p-name ar-disp">{p.nameAr}</h3>
-        <p className="p-desc ar-body">{p.descAr}</p>
-      </div>
-      <div className="p-text" lang="en" dir="ltr">
-        <p className="p-name en-disp">{p.nameEn}</p>
-        <p className="p-desc en-body">{p.descEn}</p>
+      <div className="p-body">
+        <div className="p-text" lang="ar" dir="rtl">
+          <h3 className="p-name ar-disp">{p.nameAr}</h3>
+          <p className="p-desc ar-body">{p.descAr}</p>
+        </div>
+        <div className="p-text" lang="en" dir="ltr">
+          <p className="p-name en-disp">{p.nameEn}</p>
+          <p className="p-desc en-body">{p.descEn}</p>
+        </div>
       </div>
       {p.href ? (
         <span className="p-go" aria-hidden="true">
