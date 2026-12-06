@@ -21,7 +21,6 @@ export const I18N = {
     email_label: 'Email',
     loc_label: 'Location',
     loc_value: 'Al-Kharj, Saudi Arabia',
-    footer: 'SPEACE TECH — Limited Liability Company (single person) · Al-Kharj, Saudi Arabia · Unified National No. 7054590067 · © 2026 SPEACE TECH.',
   },
   ar: {
     nav_what: 'ماذا نقدّم',
@@ -45,6 +44,5 @@ export const I18N = {
     email_label: 'البريد الإلكتروني',
     loc_label: 'الموقع',
     loc_value: 'الخرج، المملكة العربية السعودية',
-    footer: 'SPEACE TECH (إسبيس تك) — شركة ذات مسؤولية محدودة (شخص واحد) · الخرج، المملكة العربية السعودية · الرقم الموحد 7054590067 · © 2026 SPEACE TECH.',
   },
 };

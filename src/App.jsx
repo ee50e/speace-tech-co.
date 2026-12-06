@@ -4,6 +4,8 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Work from './components/Work'
 import Feature from './components/Feature'
+import Products from './components/Products'
+import Company from './components/Company'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -14,9 +16,16 @@ export function useLang() {
 }
 
 export default function App() {
-  const [lang, setLang] = useState(() => {
-    try { return sessionStorage.getItem('speace-lang') || 'en' } catch { return 'en' }
-  })
+  // Start in English so the first client render matches the prerendered HTML,
+  // then switch to the visitor's saved language after hydration.
+  const [lang, setLang] = useState('en')
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem('speace-lang')
+      if (saved === 'ar' || saved === 'en') setLang(saved)
+    } catch {}
+  }, [])
 
   const t = (key) => I18N[lang][key] ?? key
 
@@ -61,7 +70,9 @@ export default function App() {
       <main id="top">
         <Hero />
         <Work />
+        <Products />
         <Feature />
+        <Company />
         <Contact />
       </main>
       <Footer />
