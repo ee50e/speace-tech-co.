@@ -820,8 +820,8 @@ html[dir="rtl"] .bi-title { align-items: stretch; }
 }
 
 /* ---------- PRODUCTS ---------- */
-/* Compact horizontal cards: icon at the inline start, the Arabic and English
-   lines beside it, an arrow at the inline end. */
+/* Two small cards side by side at every width: icon on top, the Arabic and
+   English lines centred under it, an arrow in the corner. */
 .products {
   background: var(--bg);
   padding-block: clamp(70px, 11vh, 140px);
@@ -834,15 +834,13 @@ html[dir="rtl"] .bi-title { align-items: stretch; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 560px;
 }
 
 @media (min-width: 780px) {
-  .p-grid {
-    grid-template-columns: repeat(2, minmax(0, 440px));
-    gap: 20px;
-  }
+  .p-grid { gap: 20px; }
 }
 
 .p-grid > li { display: flex; }
@@ -851,16 +849,21 @@ html[dir="rtl"] .bi-title { align-items: stretch; }
   position: relative;
   flex: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  padding-inline-end: 14px;
+  text-align: center;
+  gap: 12px;
+  padding: 22px 12px 18px;
   background: var(--white);
   border: 1px solid rgba(83, 93, 63, .16);
   border-radius: var(--r);
   color: var(--ink);
   transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (min-width: 780px) {
+  .p-card { padding: 28px 18px 22px; }
 }
 
 a.p-card:hover {
@@ -883,46 +886,49 @@ a.p-card:focus-visible {
 
 .p-icon {
   flex: none;
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   border-radius: 22.5%;
   box-shadow: 0 6px 16px -10px rgba(7, 7, 7, .45), 0 0 0 1px rgba(7, 7, 7, .06);
 }
 
+@media (min-width: 780px) {
+  .p-icon { width: 72px; height: 72px; }
+}
+
 .p-body {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-/* both language lines align to the page's reading side */
-html[dir="ltr"] .p-text { text-align: left; }
-html[dir="rtl"] .p-text { text-align: right; }
+.p-text { text-align: center; }
 
 .p-name { margin: 0; color: var(--ink); }
-.p-name.ar-disp { font-size: 22px; line-height: 1.2; }
-.p-name.en-disp { font-size: 16px; line-height: 1.25; }
+.p-name.ar-disp { font-size: 21px; line-height: 1.25; }
+.p-name.en-disp { font-size: 15px; line-height: 1.25; }
 
 .p-desc {
-  margin: 0;
+  margin: 2px 0 0;
   color: var(--ink-soft);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
-.p-text[lang="en"] .p-desc { font-size: 13px; }
+.p-text[lang="en"] .p-desc { font-size: 12.5px; }
 
 .p-text + .p-text {
-  padding-block-start: 6px;
+  padding-block-start: 8px;
   border-block-start: 1px solid rgba(83, 93, 63, .14);
 }
 
 .p-go {
-  flex: none;
-  width: 30px;
-  height: 30px;
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
   border-radius: 999px;
@@ -931,7 +937,7 @@ html[dir="rtl"] .p-text { text-align: right; }
   transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
 }
 
-.p-go svg { width: 14px; height: 14px; }
+.p-go svg { width: 13px; height: 13px; }
 
 html[dir="rtl"] .p-go svg { transform: scaleX(-1); }
 
@@ -942,7 +948,6 @@ a.p-card:hover .p-go {
 }
 
 .p-soon {
-  flex: none;
   font-size: 12px;
   font-weight: 700;
   color: var(--olive);
