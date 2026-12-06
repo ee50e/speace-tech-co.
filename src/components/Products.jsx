@@ -28,8 +28,8 @@ function CardBody({ p }) {
         className="p-icon"
         src={`/products/${p.key}-256.png`}
         srcSet={`/products/${p.key}-256.png 1x, /products/${p.key}-512.png 2x`}
-        width="72"
-        height="72"
+        width="84"
+        height="84"
         alt={p.alt}
         loading="lazy"
         decoding="async"
